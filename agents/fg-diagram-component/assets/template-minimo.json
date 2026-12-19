@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "Nome do Sistema — Arquitetura de componentes",
+    "subtitle": "Visão de componentes (C4 nível 3) · tecnologias principais · escopo do diagrama",
+    "description": "Descrição textual do diagrama para leitores de tela.",
+    "width": 2400,
+    "header_right": ["Gerado a partir do código em <pasta>/", {"text": "Estado: <versão ou data>", "accent": true}],
+    "provides_label": "PROVÊ",
+    "consumes_label": "CONSOME"
+  },
+  "theme": {
+    "tones": {
+      "db":   {"base": "#0131ff"},
+      "ext":  {"base": "#ff6200", "dark": "#b34400"},
+      "mq":   {"base": "#6d28d9"}
+    }
+  },
+  "layout": {
+    "type": "stack", "gap": 68, "children": [
+      {"type": "row", "justify": "between", "children": [
+        {"type": "actor", "id": "user", "w": 460, "tone": "blue", "title": "Usuário", "tag": "pessoa · navegador",
+         "lines": ["Quem usa o sistema e para quê."]},
+        {"type": "actor", "id": "idp", "w": 460, "tone": "blue", "tinted": false, "title": "Provedor de identidade", "tag": "sistema externo",
+         "lines": ["Protocolo e o que a API valida."]}
+      ]},
+      {"type": "frame", "id": "web", "title": "Aplicação Web", "tone": "blue", "layout": "row", "gap": 20,
+       "badge": "borda: proxy / CDN / política", "children": [
+        {"type": "card", "flex": 1, "title": "Features", "subtitle": "módulos de tela", "blocks": [
+          {"label": "Páginas"},
+          {"chips": ["home.page", "lista.page", "detalhe.page"]},
+          {"note": "Uma frase sobre responsabilidade."}]},
+        {"type": "card", "flex": 1, "title": "Core", "subtitle": "serviços transversais", "blocks": [
+          {"label": "HTTP e autenticação"},
+          {"chips": ["authInterceptor", "AuthService", "api-client"]}]}
+      ]},
+      {"type": "frame", "id": "backend", "title": "Backend", "bg": "white", "tone": "ink", "layout": "stack", "gap": 40, "sw": 2,
+       "subtitle": "processos e fronteiras de deploy", "children": [
+        {"type": "frame", "id": "api", "tone": "ink", "layout": "stack", "gap": 16, "radius": 14,
+         "title": "API", "subtitle": "estilo arquitetural (monólito modular, camadas, hexagonal...)", "children": [
+          {"type": "strip", "title": "Pipeline HTTP (host)", "tone": "blue", "neutral": true, "blocks": [
+            {"chips": ["Autenticação JWT", "Autorização", "Tratamento de erros", "Logs", "Health checks"]}]},
+          {"type": "row", "gap": 20, "children": [
+            {"type": "module", "title": "Catálogo", "subtitle": "cadastrar e consultar itens", "pill": "/api/itens",
+             "layers": [
+               {"name": "API", "hint": "Endpoints", "tone": "blue", "chips": ["route:GET /itens", "route:POST /itens"]},
+               {"name": "Aplicação", "hint": "Casos de uso", "tone": "lime", "chips": ["ItemService", "IItemRepository"]},
+               {"name": "Domínio", "hint": "Regras", "tone": "ink", "chips": ["Item", "StatusItem"]},
+               {"name": "Infra", "hint": "Adaptadores", "tone": "orange", "chips": ["ItemRepository@db", "ParceiroClient@ext", "mock:InMemoryItemRepository"]}],
+             "provides": ["IItemReader"], "consumes": ["IEventWriter"]},
+            {"type": "module", "title": "Eventos", "subtitle": "trilha de acesso e eventos", "pill": "/api/eventos",
+             "layers": [
+               {"name": "API", "hint": "Endpoints", "tone": "blue", "chips": ["route:GET /eventos"]},
+               {"name": "Aplicação", "hint": "Casos de uso", "tone": "lime", "chips": ["EventService"]},
+               {"name": "Domínio", "hint": "Regras", "tone": "ink", "chips": ["EventEntry"]},
+               {"name": "Infra", "hint": "Adaptadores", "tone": "orange", "chips": ["EventWriter@db"]}],
+             "provides": ["IEventWriter"]}
+          ]}
+        ]},
+        {"type": "band", "id": "adapters", "title": "Adaptadores de saída (Infrastructure)", "tone": "ink", "items": [
+          {"id": "b-db", "flex": 1, "tone": "db", "title": "Banco de dados · driver", "subtitle": "ORM / SQL · migrações"},
+          {"id": "b-ext", "flex": 1, "tone": "ext", "title": "API de parceiro · HTTP", "subtitle": "REST · retry · timeout"}
+        ]}
+      ]},
+      {"type": "frame", "title": "Dados e serviços externos", "style": "eyebrow", "tone": "lime", "opacity": 0.55, "layout": "row", "justify": "between", "children": [
+        {"type": "datastore", "id": "d-db", "w": 700, "tone": "db", "title": "PostgreSQL", "subtitle": "banco principal · um schema por módulo", "blocks": [
+          {"label": "Schemas e tabelas", "tone": "db"},
+          {"pre": "catalogo: item, categoria\neventos: evento"}]},
+        {"type": "datastore", "id": "d-ext", "w": 700, "tone": "ext", "title": "Serviço de parceiro", "subtitle": "terceiro · HTTPS", "blocks": [
+          {"note": "Contrato, autenticação e limites."}]}
+      ]},
+      {"type": "row", "gap": 24, "gap_before": 40, "children": [
+        {"type": "legend", "title": "Legenda", "blocks": [
+          {"chips": ["Classe / tipo", "route:Rota HTTP", "mock:Adaptador Mock"]},
+          {"chips": ["provide:Porta provida", "consume:Porta consumida"]},
+          {"dots": [{"label": "Banco", "tone": "db"}, {"label": "Externo", "tone": "ext"}]},
+          {"edges": [{"label": "chamada síncrona", "tone": "ink"}, {"label": "coexistência", "tone": "orange", "style": "dashed"}]}]},
+        {"type": "panel", "title": "Regras de dependência", "tone": "blue", "blocks": [
+          {"kw": 110, "kv": [["Domain", "não depende de nada."], ["Application", "usa Domain; nunca Infrastructure."], ["Módulos", "conversam por portas, nunca por internals."]]}]}
+      ]}
+    ]
+  },
+  "edges": [
+    {"from": "user", "to": "web", "label": "HTTPS", "tone": "ink"},
+    {"from": "idp", "to": "web", "label": "OIDC", "tone": "blue", "both": true},
+    {"from": "web", "to": "api", "label": "REST/JSON · Bearer JWT", "tone": "ink", "width": 2.4},
+    {"from": "api", "to": "adapters", "label": "portas → adaptadores", "tone": "ink"},
+    {"from": "b-db", "to": "d-db", "label": "SQL", "tone": "db", "both": true},
+    {"from": "b-ext", "to": "d-ext", "label": "HTTPS", "tone": "ext", "both": true}
+  ]
+}
