@@ -32,6 +32,7 @@ O Reversa é um time de especialistas. Cada agente faz uma coisa só — e faz b
 | Ver o plano de ações (to-do) como Gantt | `/fg-report-to-do` | Agentes do fork |
 | Ver o relatório do `/reversa-quality` como página HTML | `/fg-report-quality` | Agentes do fork |
 | Ver o relatório do `/reversa-audit` como página HTML | `/fg-report-audit` | Agentes do fork |
+| Desenhar o diagrama de componentes (C4 nível 3) do sistema | `/fg-diagram-component` | Agentes do fork |
 | Planejar a migração de um legado | `/reversa-migrate` | Migration Agents |
 | Gerar um mini-site visual da documentação | `/reversa-docs` | Documentation Agents |
 | Descobrir como vender e quanto cobrar pelo software ou por uma feature | `/reversa-pricing` | Pricing and Size Agents |
@@ -216,6 +217,15 @@ O desenhista não escreve o laudo nem refaz a análise. Ele pega o que os especi
 
 ---
 
+## 🗺️ Diagrama de componentes: o cartógrafo do sistema
+**Comando:** `/fg-diagram-component`
+
+O cartógrafo não inventa o território: percorre o código, anota o que existe de verdade e só então desenha o mapa. O que ainda não foi validado aparece marcado no próprio desenho.
+
+> Use quando quiser o mapa visual dos módulos, camadas, integrações e dados do sistema, em SVG e PNG, gravado em `_reversa_sdd/diagramas/`. Só lê o projeto. Exige Python 3.8+ com Pillow e, para o PNG, Chrome, Edge ou Chromium. É uma skill do fork `@flaviogarrido/reversa`.
+
+---
+
 ## Sequência recomendada
 
 ```
@@ -225,6 +235,7 @@ Migração:       /reversa → /reversa-migrate → /reversa-forward
 Precificar:     /reversa-pricing → advisor → profile → product | size → estimate
 Front-end:      /impeccable init → /impeccable <comando> <alvo>
 Backlog:        /fg-backlog → /reversa-requirements | /reversa-forward-autonomous → /fg-backlog
+Diagrama:       /reversa → /fg-diagram-component
 Relatórios:     /reversa-to-do → /fg-report-to-do | /reversa-quality → /fg-report-quality | /reversa-audit → /fg-report-audit
 
 Pipeline legado manual:

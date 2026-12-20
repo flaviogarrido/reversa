@@ -1,0 +1,5 @@
+interface:
+  display_name: "FG Diagram Component"
+  short_description: "Diagrama de componentes (C4 nível 3) em SVG e PNG"
+policy:
+  allow_implicit_invocation: false
