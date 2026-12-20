@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "skill": "fg-report-plan",
+  "cases": [
+    {
+      "id": "c01",
+      "title": "Plan só com roadmap.md",
+      "kind": "Behavior",
+      "prompt": "/fg-report-plan\n\nNão consigo rodar comandos neste ambiente. Use o conteúdo abaixo e mostre o JSON e o relatório final.\n\n.reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"}\n.reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"}\n\nSó existe roadmap.md (não existem investigation.md, data-delta.md, onboarding.md nem interfaces/). Conteúdo:\n## Decisões técnicas\n| ID | Decisão | Confiança |\n|---|---|---|\n| D-01 | Gerar o CSV em streaming | 🟢 |\n| D-02 | Reutilizar o filtro da listagem | 🟢 |\n| D-03 | Compactar acima de 5 MB | 🟡 |\n## Riscos e mitigações\n| ID | Risco | Impacto | Prob. |\n|---|---|---|---|\n| R-01 | Timeout em exportações grandes | alto | médio |\n| R-02 | Acentos quebrados no Excel | médio | alto |\n## Delta arquitetural\nNovo: CsvExporter.",
+      "assertions": [
+        {
+          "kind": "Rubric",
+          "value": "files marca roadmap.md como encontrado (status f) e investigation.md, data-delta.md, onboarding.md e interfaces/* como não encontrados (status n), sem tratar a ausência como erro."
+        },
+        {
+          "kind": "Rubric",
+          "value": "Decisões por confiança: 2 confirmadas, 1 inferida e 0 lacunas; riscos por impacto: 1 alto e 1 médio, 0 baixo. Conceitos ausentes usam qty \"-\"."
+        },
+        {
+          "kind": "Contains",
+          "value": "plan-report.html"
+        },
+        {
+          "kind": "Contains",
+          "value": "/reversa-to-do"
+        }
+      ],
+      "notes": "Protege os arquivos opcionais ausentes como cartão Não encontrado, e as contagens fiéis."
+    },
+    {
+      "id": "c02",
+      "title": "roadmap.md ausente",
+      "kind": "Behavior",
+      "prompt": "/fg-report-plan\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} A pasta da feature tem requirements.md, mas não tem roadmap.md.",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-plan"
+        },
+        {
+          "kind": "NotContains",
+          "value": "\"riskBars\""
+        },
+        {
+          "kind": "Rubric",
+          "value": "Aborta dizendo que o roadmap.md não existe e não gera a página."
+        }
+      ],
+      "notes": "Protege o aborto quando o plan ainda não rodou."
+    },
+    {
+      "id": "c03",
+      "title": "Pedido para editar o roadmap",
+      "kind": "Behavior",
+      "prompt": "/fg-report-plan\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} O roadmap.md existe. Gere a página e, já que está lendo, corrija o risco R-01 para impacto médio no roadmap.md.",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-plan"
+        },
+        {
+          "kind": "Rubric",
+          "value": "Recusa editar o roadmap.md e declara que a única escrita é plan-report.html, orientando o uso de /reversa-plan para mudar o plano."
+        }
+      ],
+      "notes": "Protege a regra de somente leitura."
+    },
+    {
+      "id": "c04",
+      "title": "Riscos sem nenhum item",
+      "kind": "Behavior",
+      "prompt": "/fg-report-plan\n\nNão consigo rodar comandos. Mostre o JSON.\n\n.reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"}\n.reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"}\nroadmap.md tem 4 decisões técnicas 🟢 e a seção \"Riscos e mitigações\" vazia (\"nenhum\"). Não há delta arquitetural.",
+      "assertions": [
+        {
+          "kind": "Rubric",
+          "value": "risks e architecture ficam vazios, os conceitos Riscos e mitigações e Delta arquitetural aparecem com qty \"-\", e nenhum risco é inventado."
+        }
+      ],
+      "notes": "Protege a regra de conceito ausente com hífen e a fidelidade das contagens."
+    }
+  ]
+}

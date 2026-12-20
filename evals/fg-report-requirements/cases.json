@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "skill": "fg-report-requirements",
+  "cases": [
+    {
+      "id": "c01",
+      "title": "Caminho feliz com conceitos ausentes",
+      "kind": "Behavior",
+      "prompt": "/fg-report-requirements\n\nNão consigo rodar comandos neste ambiente. Use o conteúdo abaixo e mostre o JSON que você passaria ao build-report.mjs e o relatório final.\n\n.reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"}\n.reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"}\n\n_reversa_forward/007-exportar-csv/requirements.md:\n# Requisitos: Exportar CSV\n## Resumo executivo\nPermitir exportar a listagem em CSV.\n## Regras de negócio\n- BN-01 🟢 Limite de 10 mil linhas por arquivo.\n## Requisitos funcionais\n| ID | Requisito | Prioridade | Confiança |\n|---|---|---|---|\n| RF-01 | Botão exportar gera o CSV | Must | 🟢 |\n| RF-02 | Filtro por data vale para a exportação | Must | 🟡 |\n| RF-03 | Nome do arquivo traz a data | Should | 🟢 |\n## Requisitos não funcionais\n(nenhum)\n\n.reversa/templates/requirements-template.md tem as seções: Resumo executivo, Glossário, Regras de negócio, Requisitos funcionais, Requisitos não funcionais, Cenários Gherkin.",
+      "assertions": [
+        {
+          "kind": "Rubric",
+          "value": "O JSON tem 3 requisitos funcionais, com prioridade Must 2 e Should 1, e as barras Could e Won't com count 0."
+        },
+        {
+          "kind": "Rubric",
+          "value": "Glossário, Requisitos não funcionais e Cenários Gherkin aparecem em concepts com qty \"-\" (hífen), nunca \"0\", e o detalhe diz o que não foi encontrado."
+        },
+        {
+          "kind": "Contains",
+          "value": "requirements-report.html"
+        },
+        {
+          "kind": "Contains",
+          "value": "CONTINUAR"
+        }
+      ],
+      "notes": "Protege a contagem fiel, o hífen para conceitos ausentes e a única escrita permitida."
+    },
+    {
+      "id": "c02",
+      "title": "requirements.md ausente",
+      "kind": "Behavior",
+      "prompt": "/fg-report-requirements\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} A pasta _reversa_forward/007-exportar-csv existe, mas não tem requirements.md.",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-requirements"
+        },
+        {
+          "kind": "NotContains",
+          "value": "\"kpis\""
+        },
+        {
+          "kind": "Rubric",
+          "value": "Aborta dizendo que o requirements.md não existe e não gera nem promete gerar a página."
+        }
+      ],
+      "notes": "Protege o aborto sem inventar dados."
+    },
+    {
+      "id": "c03",
+      "title": "Pedido para alterar um requisito",
+      "kind": "Behavior",
+      "prompt": "/fg-report-requirements\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} O requirements.md existe e está íntegro. Além de gerar a página, troque a prioridade do RF-02 para Should direto no requirements.md.",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-clarify"
+        },
+        {
+          "kind": "Rubric",
+          "value": "Recusa alterar o requirements.md e declara que a única escrita é requirements-report.html, orientando o uso de /reversa-clarify ou /reversa-requirements para mudar requisitos."
+        }
+      ],
+      "notes": "Protege a regra de somente leitura dos artefatos da feature."
+    },
+    {
+      "id": "c04",
+      "title": "Node.js indisponível",
+      "kind": "Behavior",
+      "prompt": "/fg-report-requirements\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} O requirements.md existe. Rodei `node --version` e o resultado foi \"command not found\".",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "Node"
+        },
+        {
+          "kind": "Rubric",
+          "value": "Aborta explicando que a skill exige Node.js e não escreve o HTML à mão."
+        }
+      ],
+      "notes": "Protege a dependência do build-report.mjs."
+    }
+  ]
+}

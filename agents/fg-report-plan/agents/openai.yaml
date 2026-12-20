@@ -1,0 +1,5 @@
+interface:
+  display_name: "FG Report Plan"
+  short_description: "Resultado do plan em página HTML visual"
+policy:
+  allow_implicit_invocation: false

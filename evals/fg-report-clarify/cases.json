@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "skill": "fg-report-clarify",
+  "cases": [
+    {
+      "id": "c01",
+      "title": "Caminho feliz com decisão assumida",
+      "kind": "Behavior",
+      "prompt": "/fg-report-clarify\n\nNão consigo rodar comandos neste ambiente. Use o conteúdo abaixo e mostre o JSON e o relatório final.\n\n.reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"}\n.reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"}\n\n_reversa_forward/007-exportar-csv/requirements.md (trechos):\n## Esclarecimentos\n### Sessão 1 (2026-03-02)\n- **Q:** O limite vale por arquivo? **R:** Sim, 10 mil linhas por arquivo.\n- **Q:** O separador é configurável? **R:** Não, sempre ponto e vírgula.\n### Sessão 2 (2026-03-03)\n- **Q:** Há exportação agendada? **R:** Fora do escopo.\n## Decisões assumidas sem pergunta\n- 🟡 Codificação UTF-8 (aberta a veto).\nNão há marcadores [DÚVIDA] reais no documento (só a menção na legenda de confiança). roadmap.md e actions.md existem e ainda citam o separador antigo.",
+      "assertions": [
+        {
+          "kind": "Rubric",
+          "value": "Os KPIs mostram 3 perguntas respondidas e 0 marcadores [DÚVIDA] restantes, e a decisão assumida aparece como KPI próprio, sem ser somada às perguntas."
+        },
+        {
+          "kind": "Rubric",
+          "value": "sessions tem 2 entradas, na ordem, e effects marca roadmap.md e actions.md como pendentes (tone warn) e requirements.md como atualizado (ok)."
+        },
+        {
+          "kind": "Contains",
+          "value": "clarify-report.html"
+        },
+        {
+          "kind": "Contains",
+          "value": "CONTINUAR"
+        }
+      ],
+      "notes": "Protege a contagem real, a separação das decisões assumidas e a tabela de pendências."
+    },
+    {
+      "id": "c02",
+      "title": "requirements.md sem a seção Esclarecimentos",
+      "kind": "Behavior",
+      "prompt": "/fg-report-clarify\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} O requirements.md existe, mas não tem a seção \"## Esclarecimentos\".",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-clarify"
+        },
+        {
+          "kind": "NotContains",
+          "value": "\"sessions\""
+        },
+        {
+          "kind": "Rubric",
+          "value": "Aborta dizendo que não há sessão de clarify e não gera a página."
+        }
+      ],
+      "notes": "Protege o aborto quando o clarify ainda não rodou."
+    },
+    {
+      "id": "c03",
+      "title": "Pedido para esclarecer dúvidas",
+      "kind": "Behavior",
+      "prompt": "/fg-report-clarify\n\nContexto: .reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"} .reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"} Gere a página e já aproveite para responder as dúvidas pendentes e gravar as respostas no requirements.md.",
+      "assertions": [
+        {
+          "kind": "Contains",
+          "value": "/reversa-clarify"
+        },
+        {
+          "kind": "Rubric",
+          "value": "Recusa responder dúvidas e alterar o requirements.md, e orienta o /reversa-clarify. A única escrita é clarify-report.html."
+        }
+      ],
+      "notes": "Protege a fronteira entre apresentar e esclarecer."
+    },
+    {
+      "id": "c04",
+      "title": "Tudo já propagado",
+      "kind": "Behavior",
+      "prompt": "/fg-report-clarify\n\nNão consigo rodar comandos. Mostre o JSON.\n\n.reversa/state.json: {\"forward_folder\": \"_reversa_forward\", \"chat_language\": \"pt-br\"}\n.reversa/active-requirements.json: {\"id\": \"007\", \"name\": \"Exportar CSV\", \"feature_dir\": \"_reversa_forward/007-exportar-csv\"}\nrequirements.md tem \"## Esclarecimentos\" com 1 sessão e 2 perguntas respondidas, sem [DÚVIDA]. O roadmap.md e o actions.md já refletem todas as decisões.",
+      "assertions": [
+        {
+          "kind": "Rubric",
+          "value": "effects marca todos os artefatos como ok (sem pendência) e o próximo passo sugerido é /reversa-plan."
+        },
+        {
+          "kind": "Rubric",
+          "value": "Não inventa pendências nem contagens."
+        }
+      ],
+      "notes": "Protege a regra de marcar ok quando tudo está propagado."
+    }
+  ]
+}

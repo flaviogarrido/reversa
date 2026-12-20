@@ -87,6 +87,9 @@ Skills que só existem no fork `@flaviogarrido/reversa`. Usam o prefixo `fg-` e 
 | [Audit Report (fg-report-audit)](fg-report-audit.md) | O designer que transforma o laudo do auditor num painel | Depois do /reversa-audit, quando você quer ler os achados numa página visual em vez do relatório em Markdown. |
 | [Quality Report (fg-report-quality)](fg-report-quality.md) | O analista que transforma a planilha em painel | Depois do /reversa-quality, para ver ou compartilhar o relatório de qualidade numa página HTML visual. |
 | [To-Do Gantt (fg-report-to-do)](fg-report-to-do.md) | O mestre de obras com o cronograma na parede | Depois do /reversa-to-do, para ver fases, dependências e caminho crítico do actions.md antes de codar. |
+| [Requirements Report (fg-report-requirements)](fg-report-requirements.md) | O vitrinista que põe os requisitos na vitrine | Depois do /reversa-requirements, quando você quer revisar os requisitos numa página visual em vez do documento em Markdown. |
+| [Clarify Report (fg-report-clarify)](fg-report-clarify.md) | O cronista que conta o que ficou decidido | Depois do /reversa-clarify, quando você quer ver o que foi decidido e o que ainda precisa chegar aos outros artefatos. |
+| [Plan Report (fg-report-plan)](fg-report-plan.md) | O arquiteto que mostra a maquete do plano | Depois do /reversa-plan, quando você quer revisar decisões, riscos e delta arquitetural numa página visual. |
 | [Component Diagram (fg-diagram-component)](fg-diagram-component.md) | O cartógrafo que desenha o mapa da solução | Quando você quer o mapa visual de módulos, camadas, integrações e dados, gerado do código real em SVG e PNG. |
 
 ---
