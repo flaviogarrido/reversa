@@ -185,12 +185,36 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-audit/"/>
     </url>
     <url>
+        <loc>https://sandeco.github.io/reversa/agentes/fg-report-clarify/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-clarify/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/agentes/fg-report-plan/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-plan/"/>
+    </url>
+    <url>
         <loc>https://sandeco.github.io/reversa/agentes/fg-report-quality/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-quality/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/agentes/fg-report-requirements/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-requirements/"/>
     </url>
     <url>
         <loc>https://sandeco.github.io/reversa/agentes/fg-report-to-do/</loc>
@@ -569,12 +593,36 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-audit/"/>
     </url>
     <url>
+        <loc>https://sandeco.github.io/reversa/pt/agentes/fg-report-clarify/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-clarify/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/pt/agentes/fg-report-plan/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-plan/"/>
+    </url>
+    <url>
         <loc>https://sandeco.github.io/reversa/pt/agentes/fg-report-quality/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-quality/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/pt/agentes/fg-report-requirements/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-requirements/"/>
     </url>
     <url>
         <loc>https://sandeco.github.io/reversa/pt/agentes/fg-report-to-do/</loc>
@@ -953,12 +1001,36 @@
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-audit/"/>
     </url>
     <url>
+        <loc>https://sandeco.github.io/reversa/es/agentes/fg-report-clarify/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-clarify/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-clarify/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/es/agentes/fg-report-plan/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-plan/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-plan/"/>
+    </url>
+    <url>
         <loc>https://sandeco.github.io/reversa/es/agentes/fg-report-quality/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-quality/"/>
         <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-quality/"/>
+    </url>
+    <url>
+        <loc>https://sandeco.github.io/reversa/es/agentes/fg-report-requirements/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://sandeco.github.io/reversa/es/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sandeco.github.io/reversa/agentes/fg-report-requirements/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://sandeco.github.io/reversa/pt/agentes/fg-report-requirements/"/>
     </url>
     <url>
         <loc>https://sandeco.github.io/reversa/es/agentes/fg-report-to-do/</loc>
