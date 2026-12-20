@@ -32,6 +32,7 @@ O Reversa é um time de especialistas. Cada agente faz uma coisa só — e faz b
 | Ver o plano de ações (to-do) como Gantt | `/fg-report-to-do` | Agentes do fork |
 | Ver o relatório do `/reversa-quality` como página HTML | `/fg-report-quality` | Agentes do fork |
 | Ver o relatório do `/reversa-audit` como página HTML | `/fg-report-audit` | Agentes do fork |
+| Ver o resultado do `/reversa-requirements`, `/reversa-clarify` ou `/reversa-plan` como página HTML | `/fg-report-requirements`, `/fg-report-clarify`, `/fg-report-plan` | Agentes do fork |
 | Desenhar o diagrama de componentes (C4 nível 3) do sistema | `/fg-diagram-component` | Agentes do fork |
 | Planejar a migração de um legado | `/reversa-migrate` | Migration Agents |
 | Gerar um mini-site visual da documentação | `/reversa-docs` | Documentation Agents |
@@ -209,11 +210,11 @@ O gerente de produto não escreve código nem decide a arquitetura. Ele anota o 
 ---
 
 ## 📊 Relatórios: o desenhista que transforma laudo em painel
-**Comandos:** `/fg-report-to-do`, `/fg-report-quality`, `/fg-report-audit`
+**Comandos:** `/fg-report-requirements`, `/fg-report-clarify`, `/fg-report-plan`, `/fg-report-to-do`, `/fg-report-quality`, `/fg-report-audit`
 
-O desenhista não escreve o laudo nem refaz a análise. Ele pega o que os especialistas já entregaram e monta um painel que dá para entender de relance: o Gantt das ações, o medidor da qualidade dos requisitos, o anel de severidade da auditoria.
+O desenhista não escreve o laudo nem refaz a análise. Ele pega o que os especialistas já entregaram e monta um painel que dá para entender de relance: a vitrine dos requisitos, a crônica das decisões, a maquete do plano, o Gantt das ações, o medidor da qualidade dos requisitos, o anel de severidade da auditoria.
 
-> Use depois de `/reversa-to-do` (Gantt, antes do `/reversa-coding`), `/reversa-quality` (pontuação e radar) ou `/reversa-audit` (achados e cobertura). Cada um só lê os artefatos da feature ativa e grava um HTML autocontido na pasta dela. Exigem Node.js. São skills do fork `@flaviogarrido/reversa`.
+> Use depois de `/reversa-requirements`, `/reversa-clarify` ou `/reversa-plan` (vitrine, crônica e maquete), de `/reversa-to-do` (Gantt, antes do `/reversa-coding`), `/reversa-quality` (pontuação e radar) ou `/reversa-audit` (achados e cobertura). Cada um só lê os artefatos da feature ativa e grava um HTML autocontido na pasta dela. Exigem Node.js. São skills do fork `@flaviogarrido/reversa`.
 
 ---
 
@@ -236,7 +237,8 @@ Precificar:     /reversa-pricing → advisor → profile → product | size → 
 Front-end:      /impeccable init → /impeccable <comando> <alvo>
 Backlog:        /fg-backlog → /reversa-requirements | /reversa-forward-autonomous → /fg-backlog
 Diagrama:       /reversa → /fg-diagram-component
-Relatórios:     /reversa-to-do → /fg-report-to-do | /reversa-quality → /fg-report-quality | /reversa-audit → /fg-report-audit
+Relatórios:     /reversa-requirements → /fg-report-requirements | /reversa-clarify → /fg-report-clarify | /reversa-plan → /fg-report-plan
+                /reversa-to-do → /fg-report-to-do | /reversa-quality → /fg-report-quality | /reversa-audit → /fg-report-audit
 
 Pipeline legado manual:
 Scout → Archaeologist (N sessões) → Detective → Architect → Writer → Reviewer

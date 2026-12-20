@@ -87,6 +87,9 @@ Skills that exist only in the `@flaviogarrido/reversa` fork. They use the `fg-` 
 | [Audit Report (fg-report-audit)](fg-report-audit.md) | The designer who turns the auditor's report into a dashboard | After /reversa-audit, when you want to read the findings in a visual page instead of the Markdown report. |
 | [Quality Report (fg-report-quality)](fg-report-quality.md) | The analyst who turns the spreadsheet into a dashboard | After /reversa-quality, to view or share the quality report as a visual HTML page. |
 | [To-Do Gantt (fg-report-to-do)](fg-report-to-do.md) | The site foreman with the schedule on the wall | After /reversa-to-do, to see phases, dependencies and the critical path of actions.md before coding. |
+| [Requirements Report (fg-report-requirements)](fg-report-requirements.md) | The window dresser who puts the requirements on display | After /reversa-requirements, when you want to review the requirements on a visual page instead of the Markdown document. |
+| [Clarify Report (fg-report-clarify)](fg-report-clarify.md) | The chronicler who tells what was decided | After /reversa-clarify, when you want to see what was decided and what still has to reach the other artifacts. |
+| [Plan Report (fg-report-plan)](fg-report-plan.md) | The architect who shows the scale model of the plan | After /reversa-plan, when you want to review decisions, risks and architectural delta on a visual page. |
 | [Component Diagram (fg-diagram-component)](fg-diagram-component.md) | The cartographer who draws the map of the solution | When you want the visual map of modules, layers, integrations and data, generated from the real code as SVG and PNG. |
 
 ---

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultado do requirements</title>
+<meta name="description" content="Relatório visual do requirements.md de uma feature Reversa: números, prioridade, confiança, conceitos e requisitos funcionais.">
+<style>
+:root{--bg:#0b0e17;--bg2:#121727;--panel:#151b2e;--line:#232b45;--line2:#1b2238;--fg:#e8ecf8;--muted:#8b95b5;--dim:#5d6788;--ok:#3ddc97;--warn:#ffb454;--acc:#a78bfa;--blue:#5aa9ff;--shadow:0 12px 40px rgba(0,0,0,.45);--sans:Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6fc;--bg2:#fff;--panel:#fff;--line:#dde3f3;--line2:#ebeffa;--fg:#151a2e;--muted:#5b6585;--dim:#8b94b3;--ok:#12a66a;--warn:#d98314;--acc:#7a55e6;--blue:#2f7fe0;--shadow:0 12px 36px rgba(40,55,110,.16)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--fg);min-height:100vh;padding:40px 28px 60px;background:radial-gradient(1100px 560px at 0% -10%,rgba(61,220,151,.10),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.12),transparent 60%),var(--bg)}
+.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{margin:10px 0 6px;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--muted);font-size:15px;max-width:72ch;line-height:1.5;margin:0 0 24px}
+.big{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:18px}
+.kpi{padding:20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:46px;line-height:1;letter-spacing:-.03em}
+.kpi span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.kpi.ok b{color:var(--ok)}.kpi.acc b{color:var(--acc)}.kpi.warn b{color:var(--warn)}.kpi.blue b{color:var(--blue)}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin-bottom:18px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.grid .card{margin-bottom:0}.grid.one{grid-template-columns:1fr}
+h2{margin:0 0 4px;font-size:15px}.hint{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.cat{display:grid;grid-template-columns:170px 1fr 30px;gap:12px;align-items:center;font-size:13px;margin-bottom:11px}
+.bar{height:12px;border-radius:7px;background:var(--line2);overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--acc),var(--blue))}
+.n{text-align:right;font:500 12px var(--mono);color:var(--muted)}
+.stack{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:3px;margin:6px 0 12px}
+.stack i{display:block}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.leg u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.5;color:var(--muted)}
+td:first-child{color:var(--fg)}tr:last-child td{border-bottom:0}
+code{font:500 12px var(--mono);color:var(--fg)}
+.pill{display:inline-block;font:600 11px var(--sans);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p-ok{background:rgba(61,220,151,.16);color:var(--ok)}.p-w{background:rgba(255,180,84,.16);color:var(--warn)}.p-a{background:rgba(167,139,250,.18);color:var(--acc)}
+.tl{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}@media(max-width:880px){.tl{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(127,140,190,.05)}
+.step h3{margin:0 0 4px;font-size:14px}.step small{color:var(--dim);font:500 11px var(--mono)}
+.step ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.foot{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
+
+.kpi.zero b{color:var(--dim)}
+.p-n{background:rgba(139,149,181,.18);color:var(--muted)}
+.p-b{background:rgba(90,169,255,.18);color:var(--blue)}
+.files{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.file{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(127,140,190,.05)}
+.file h3{margin:0 0 6px;font:600 13px var(--mono)}.file p{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.file.none{opacity:.75;border-style:dashed}
+.big .kpi b.dash{color:var(--dim)}
+h2.sec{margin:26px 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-family:var(--mono)}
+
+.cat .stack{margin:0;height:12px}.cat{grid-template-columns:190px 1fr 70px}</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<!-- Dados do relatório: preenchidos por build-report.mjs. Esquema em SKILL.md. -->
+<script>
+const DATA = /*__REPORT_DATA__*/null;
+</script>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fmt(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>')}
+  function arr(x){return Array.isArray(x)?x:[]}
+  function pick(t,ok){return ok.indexOf(t)>=0?t:ok[0]}
+  // quantity: empty, zero or "-" shows a hyphen
+  function qty(q){var s=String(q==null?'':q).trim();return(s===''||s==='0'||s==='-')?'-':s}
+  var app=document.getElementById('app');
+  if(!DATA||(!arr(DATA.kpis).length&&!arr(DATA.concepts).length)){app.innerHTML='<p class="foot">Sem dados do requirements para exibir.</p>';return}
+  var f=DATA.feature||{};
+  document.title='Requirements: feature '+(f.id||'')+(f.name?', '+f.name:'');
+  var h='<div class="eyebrow">Reversa · requirements'+(f.id?' · feature '+esc(f.id):'')+(f.date?' · '+esc(f.date):'')+'</div><h1>'+esc(f.name||'Resultado do requirements')+'</h1>';
+  if(DATA.subtitle)h+='<p class="sub">'+fmt(DATA.subtitle)+'</p>';
+  if(arr(DATA.kpis).length)h+='<div class="big">'+DATA.kpis.map(function(k){var v=qty(k.value);return '<div class="kpi '+pick(k.tone,['','ok','acc','warn','blue'])+(v==='-'?' zero':'')+'"><b>'+esc(v)+'</b><span>'+fmt(k.label)+'</span></div>'}).join('')+'</div>';
+
+  var cards='';
+  var p=DATA.priority;
+  if(p&&arr(p.bars).length){
+    var max=Math.max.apply(null,p.bars.map(function(x){return+x.count||0}).concat([1]));
+    cards+='<div class="card"><h2>'+esc(p.title||'Requisitos por prioridade')+'</h2>'+(p.hint?'<p class="hint">'+fmt(p.hint)+'</p>':'')+
+      p.bars.map(function(x){var n=+x.count||0;return '<div class="cat"><span>'+esc(x.name)+'</span><div class="bar"><i style="width:'+Math.round(n/max*100)+'%"></i></div><span class="n">'+qty(n)+'</span></div>'}).join('')+
+      (p.note?'<p class="foot">'+fmt(p.note)+'</p>':'')+'</div>';
+  }
+  var c=DATA.confidence;
+  if(c&&arr(c.rows).length){
+    var T={ok:0,warn:0,bad:0};
+    var rowsH=c.rows.map(function(r){
+      var a=+r.ok||0,w=+r.warn||0,b=+r.bad||0;T.ok+=a;T.warn+=w;T.bad+=b;
+      var st=(a?'<i style="flex:'+a+';background:var(--ok)"></i>':'')+(w?'<i style="flex:'+w+';background:var(--warn)"></i>':'')+(b?'<i style="flex:'+b+';background:var(--bad,#ff5d73)"></i>':'');
+      return '<div class="cat"><span>'+esc(r.name)+'</span><div class="stack">'+st+'</div><span class="n">'+qty(a)+'/'+qty(w)+'/'+qty(b)+'</span></div>'}).join('');
+    cards+='<div class="card"><h2>'+esc(c.title||'Confiança por seção')+'</h2>'+(c.hint?'<p class="hint">'+fmt(c.hint)+'</p>':'')+rowsH+
+      '<div class="leg" style="margin-top:12px"><span><u style="background:var(--ok)"></u>🟢 '+qty(T.ok)+'</span><span><u style="background:var(--warn)"></u>🟡 '+qty(T.warn)+'</span><span><u style="background:var(--dim)"></u>🔴 '+qty(T.bad)+'</span></div></div>';
+  }
+  if(cards)h+='<div class="grid'+((p&&c)?'':' one')+'">'+cards+'</div>';
+
+  var cs=arr(DATA.concepts);
+  if(cs.length){
+    var rows=cs.map(function(x){var q=qty(x.qty);return{x:x,q:q,none:q==='-'}});
+    var nn=rows.filter(function(r){return r.none}).length;
+    h+='<h2 class="sec">Todos os conceitos</h2><div class="card"><p class="hint">'+rows.length+' conceito'+(rows.length===1?'':'s')+': '+(rows.length-nn)+' com conteúdo e '+nn+' sem (hífen).</p>'+
+      '<table><tr><th>Seção</th><th>Conceito</th><th>Qtd</th><th>Detalhe</th><th>Situação</th></tr>'+rows.map(function(r){
+        return '<tr><td><code>'+esc(r.x.section)+'</code></td><td>'+esc(r.x.concept)+'</td><td><b>'+esc(r.q)+'</b></td><td>'+fmt(r.x.detail)+'</td><td><span class="pill '+(r.none?'p-n':'p-ok')+'">'+(r.none?'Não encontrado':'Encontrado')+'</span></td></tr>'}).join('')+'</table></div>';
+  }
+  var PP={must:'p-w',should:'p-a',could:'p-b',"won't":'p-n'};
+  h+='<h2 class="sec">Requisitos funcionais</h2><div class="card">';
+  if(arr(DATA.requirements).length)h+='<table><tr><th>ID</th><th>Requisito</th><th>Prioridade</th><th>Confiança</th></tr>'+DATA.requirements.map(function(r){
+    return '<tr><td><code>'+esc(r.id)+'</code></td><td>'+fmt(r.text)+'</td><td><span class="pill '+(PP[String(r.priority).toLowerCase()]||'p-n')+'">'+esc(r.priority)+'</span></td><td>'+esc(r.conf)+'</td></tr>'}).join('')+'</table>';
+  else h+='<p class="hint">- Nenhum requisito funcional foi encontrado.</p>';
+  if(DATA.next)h+='<p class="foot">'+fmt(DATA.next)+'</p>';
+  h+='</div>';
+  app.innerHTML=h;
+})();
+</script>
+</body>
+</html>
