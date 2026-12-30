@@ -1,0 +1,618 @@
+{
+ "refs": {
+  "mattpocock": "6634aff 2026-12-19",
+  "reversa": "dbd4822 2026-12-19",
+  "reversa_antes": "590cda9 2026-07-31",
+  "reversa_depois": "28a4a3e 2026-07-31"
+ },
+ "medicoes": {
+  "mp_todas": {
+   "skills": 39,
+   "user": 24,
+   "model": 15,
+   "arquivos": 114,
+   "linhas": 5218,
+   "linhas_skill": 2780,
+   "media": 71,
+   "mediana": 74,
+   "min": 7,
+   "max": 170,
+   "openai_yaml": 38,
+   "descasados": 1,
+   "user_com_desc": 24,
+   "cita_comando": 0,
+   "chars": 3200,
+   "tokens_est": 800,
+   "chars_todas": 5728,
+   "tokens_todas_est": 1432,
+   "com_references": 0,
+   "com_templates": 0,
+   "arquivos_codigo": 4,
+   "com_regra_nao_apagar": 0,
+   "citam_escala": 0,
+   "citam_doc_level": 0,
+   "citam_subagente": 5,
+   "chars_por_skill": {
+    "code-review": 417,
+    "codebase-design": 265,
+    "diagnosing-bugs": 156,
+    "domain-modeling": 151,
+    "pr": 27,
+    "prototype": 179,
+    "research": 238,
+    "tdd": 149,
+    "wizard": 313,
+    "perfect-docs": 435,
+    "git-guardrails-claude-code": 243,
+    "migrate-to-shoehorn": 168,
+    "scaffold-exercises": 204,
+    "grilling": 152,
+    "writing-for-agents": 103
+   },
+   "maiores": [
+    [
+     "pr",
+     170
+    ],
+    [
+     "teach",
+     142
+    ],
+    [
+     "diagnosing-bugs",
+     138
+    ],
+    [
+     "wayfinder",
+     128
+    ],
+    [
+     "setup-matt-pocock-skills",
+     122
+    ]
+   ],
+   "model_nomes": [
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "pr",
+    "prototype",
+    "research",
+    "tdd",
+    "wizard",
+    "perfect-docs",
+    "git-guardrails-claude-code",
+    "migrate-to-shoehorn",
+    "scaffold-exercises",
+    "grilling",
+    "writing-for-agents"
+   ]
+  },
+  "mp_distribuidas": {
+   "skills": 27,
+   "user": 16,
+   "model": 11,
+   "arquivos": 78,
+   "linhas": 3579,
+   "linhas_skill": 1865,
+   "media": 69,
+   "mediana": 71,
+   "min": 7,
+   "max": 170,
+   "openai_yaml": 27,
+   "descasados": 0,
+   "user_com_desc": 16,
+   "cita_comando": 0,
+   "chars": 2150,
+   "tokens_est": 538,
+   "chars_todas": 3870,
+   "tokens_todas_est": 968,
+   "com_references": 0,
+   "com_templates": 0,
+   "arquivos_codigo": 2,
+   "com_regra_nao_apagar": 0,
+   "citam_escala": 0,
+   "citam_doc_level": 0,
+   "citam_subagente": 4,
+   "chars_por_skill": {
+    "code-review": 417,
+    "codebase-design": 265,
+    "diagnosing-bugs": 156,
+    "domain-modeling": 151,
+    "pr": 27,
+    "prototype": 179,
+    "research": 238,
+    "tdd": 149,
+    "wizard": 313,
+    "grilling": 152,
+    "writing-for-agents": 103
+   },
+   "maiores": [
+    [
+     "pr",
+     170
+    ],
+    [
+     "teach",
+     142
+    ],
+    [
+     "diagnosing-bugs",
+     138
+    ],
+    [
+     "wayfinder",
+     128
+    ],
+    [
+     "setup-matt-pocock-skills",
+     122
+    ]
+   ],
+   "model_nomes": [
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "pr",
+    "prototype",
+    "research",
+    "tdd",
+    "wizard",
+    "grilling",
+    "writing-for-agents"
+   ]
+  },
+  "rv": {
+   "skills": 86,
+   "user": 73,
+   "model": 13,
+   "arquivos": 362,
+   "linhas": 50632,
+   "linhas_skill": 13514,
+   "media": 157,
+   "mediana": 135,
+   "min": 37,
+   "max": 390,
+   "openai_yaml": 86,
+   "descasados": 0,
+   "user_com_desc": 73,
+   "cita_comando": 17,
+   "chars": 4623,
+   "tokens_est": 1156,
+   "chars_todas": 22934,
+   "tokens_todas_est": 5734,
+   "com_references": 40,
+   "com_templates": 0,
+   "arquivos_codigo": 16,
+   "com_regra_nao_apagar": 23,
+   "citam_escala": 27,
+   "citam_doc_level": 10,
+   "citam_subagente": 3,
+   "chars_por_skill": {
+    "impeccable": 589,
+    "reversa": 291,
+    "reversa-agents-help": 103,
+    "reversa-autonomous": 287,
+    "reversa-brainstorm": 309,
+    "reversa-debugger": 486,
+    "reversa-docs": 330,
+    "reversa-forward": 415,
+    "reversa-forward-autonomous": 492,
+    "reversa-migrate": 392,
+    "reversa-new": 299,
+    "reversa-pricing": 322,
+    "reversa-refactor": 308
+   },
+   "maiores": [
+    [
+     "reversa-pricing-profile",
+     390
+    ],
+    [
+     "reversa-pricing-research",
+     352
+    ],
+    [
+     "reversa-new",
+     328
+    ],
+    [
+     "reversa-docs-publisher",
+     323
+    ],
+    [
+     "reversa-pricing-advisor",
+     322
+    ]
+   ],
+   "model_nomes": [
+    "impeccable",
+    "reversa",
+    "reversa-agents-help",
+    "reversa-autonomous",
+    "reversa-brainstorm",
+    "reversa-debugger",
+    "reversa-docs",
+    "reversa-forward",
+    "reversa-forward-autonomous",
+    "reversa-migrate",
+    "reversa-new",
+    "reversa-pricing",
+    "reversa-refactor"
+   ]
+  },
+  "rv_sem_impeccable": {
+   "skills": 85,
+   "user": 73,
+   "model": 12,
+   "arquivos": 297,
+   "linhas": 29681,
+   "linhas_skill": 13426,
+   "media": 158,
+   "mediana": 135,
+   "min": 37,
+   "max": 390,
+   "openai_yaml": 85,
+   "descasados": 0,
+   "user_com_desc": 73,
+   "cita_comando": 17,
+   "chars": 4034,
+   "tokens_est": 1008,
+   "chars_todas": 22345,
+   "tokens_todas_est": 5586,
+   "com_references": 40,
+   "com_templates": 0,
+   "arquivos_codigo": 11,
+   "com_regra_nao_apagar": 23,
+   "citam_escala": 27,
+   "citam_doc_level": 10,
+   "citam_subagente": 3,
+   "chars_por_skill": {
+    "reversa": 291,
+    "reversa-agents-help": 103,
+    "reversa-autonomous": 287,
+    "reversa-brainstorm": 309,
+    "reversa-debugger": 486,
+    "reversa-docs": 330,
+    "reversa-forward": 415,
+    "reversa-forward-autonomous": 492,
+    "reversa-migrate": 392,
+    "reversa-new": 299,
+    "reversa-pricing": 322,
+    "reversa-refactor": 308
+   },
+   "maiores": [
+    [
+     "reversa-pricing-profile",
+     390
+    ],
+    [
+     "reversa-pricing-research",
+     352
+    ],
+    [
+     "reversa-new",
+     328
+    ],
+    [
+     "reversa-docs-publisher",
+     323
+    ],
+    [
+     "reversa-pricing-advisor",
+     322
+    ]
+   ],
+   "model_nomes": [
+    "reversa",
+    "reversa-agents-help",
+    "reversa-autonomous",
+    "reversa-brainstorm",
+    "reversa-debugger",
+    "reversa-docs",
+    "reversa-forward",
+    "reversa-forward-autonomous",
+    "reversa-migrate",
+    "reversa-new",
+    "reversa-pricing",
+    "reversa-refactor"
+   ]
+  },
+  "rv_antes": {
+   "skills": 65,
+   "user": 0,
+   "model": 65,
+   "arquivos": 164,
+   "linhas": 20845,
+   "linhas_skill": 9613,
+   "media": 148,
+   "mediana": 135,
+   "min": 36,
+   "max": 328,
+   "openai_yaml": 0,
+   "descasados": 0,
+   "user_com_desc": 0,
+   "cita_comando": 50,
+   "chars": 19882,
+   "tokens_est": 4970,
+   "chars_todas": 19882,
+   "tokens_todas_est": 4970,
+   "com_references": 29,
+   "com_templates": 0,
+   "arquivos_codigo": 4,
+   "com_regra_nao_apagar": 21,
+   "citam_escala": 24,
+   "citam_doc_level": 10,
+   "citam_subagente": 3,
+   "chars_por_skill": {
+    "reversa": 291,
+    "reversa-add": 295,
+    "reversa-agents-help": 103,
+    "reversa-archaeologist": 233,
+    "reversa-architect": 202,
+    "reversa-arquitetura-3d": 293,
+    "reversa-audit": 345,
+    "reversa-autonomous": 287,
+    "reversa-clarify": 358,
+    "reversa-coding": 302,
+    "reversa-curator": 303,
+    "reversa-data-master": 218,
+    "reversa-debugger": 338,
+    "reversa-debugger-debate": 320,
+    "reversa-debugger-fix": 336,
+    "reversa-debugger-graph": 276,
+    "reversa-decouple": 307,
+    "reversa-depth-inspection": 320,
+    "reversa-design-system": 252,
+    "reversa-designer": 358,
+    "reversa-detective": 215,
+    "reversa-docs": 330,
+    "reversa-docs-analyst": 350,
+    "reversa-docs-mapper": 344,
+    "reversa-docs-publisher": 346,
+    "reversa-docs-storyteller": 324,
+    "reversa-drafter": 321,
+    "reversa-especialista-d3": 290,
+    "reversa-extract-soul": 313,
+    "reversa-forward": 313,
+    "reversa-highcharts-visualizer": 306,
+    "reversa-ideator": 390,
+    "reversa-image-prompt-json": 296,
+    "reversa-inspector": 298,
+    "reversa-migrate": 392,
+    "reversa-modularize": 299,
+    "reversa-n8n": 292,
+    "reversa-new": 299,
+    "reversa-optimize": 286,
+    "reversa-paradigm-advisor": 359,
+    "reversa-plan": 386,
+    "reversa-pricing-estimate": 345,
+    "reversa-pricing-profile": 407,
+    "reversa-pricing-size": 408,
+    "reversa-principles": 379,
+    "reversa-prune": 290,
+    "reversa-quality": 339,
+    "reversa-reconstructor": 258,
+    "reversa-refactor": 308,
+    "reversa-requirements": 383,
+    "reversa-researcher": 308,
+    "reversa-restructure": 276,
+    "reversa-resume": 362,
+    "reversa-reviewer": 217,
+    "reversa-scout": 208,
+    "reversa-screen-translator": 345,
+    "reversa-selo-generativo": 280,
+    "reversa-simplify": 309,
+    "reversa-spec-sdd": 300,
+    "reversa-standardize": 262,
+    "reversa-strategist": 341,
+    "reversa-sync": 326,
+    "reversa-to-do": 296,
+    "reversa-visor": 238,
+    "reversa-writer": 211
+   },
+   "maiores": [
+    [
+     "reversa-new",
+     328
+    ],
+    [
+     "reversa-docs-publisher",
+     322
+    ],
+    [
+     "reversa-screen-translator",
+     278
+    ],
+    [
+     "reversa-spec-sdd",
+     277
+    ],
+    [
+     "reversa-migrate",
+     272
+    ]
+   ],
+   "model_nomes": [
+    "reversa",
+    "reversa-add",
+    "reversa-agents-help",
+    "reversa-archaeologist",
+    "reversa-architect",
+    "reversa-arquitetura-3d",
+    "reversa-audit",
+    "reversa-autonomous",
+    "reversa-clarify",
+    "reversa-coding",
+    "reversa-curator",
+    "reversa-data-master",
+    "reversa-debugger",
+    "reversa-debugger-debate",
+    "reversa-debugger-fix",
+    "reversa-debugger-graph",
+    "reversa-decouple",
+    "reversa-depth-inspection",
+    "reversa-design-system",
+    "reversa-designer",
+    "reversa-detective",
+    "reversa-docs",
+    "reversa-docs-analyst",
+    "reversa-docs-mapper",
+    "reversa-docs-publisher",
+    "reversa-docs-storyteller",
+    "reversa-drafter",
+    "reversa-especialista-d3",
+    "reversa-extract-soul",
+    "reversa-forward",
+    "reversa-highcharts-visualizer",
+    "reversa-ideator",
+    "reversa-image-prompt-json",
+    "reversa-inspector",
+    "reversa-migrate",
+    "reversa-modularize",
+    "reversa-n8n",
+    "reversa-new",
+    "reversa-optimize",
+    "reversa-paradigm-advisor",
+    "reversa-plan",
+    "reversa-pricing-estimate",
+    "reversa-pricing-profile",
+    "reversa-pricing-size",
+    "reversa-principles",
+    "reversa-prune",
+    "reversa-quality",
+    "reversa-reconstructor",
+    "reversa-refactor",
+    "reversa-requirements",
+    "reversa-researcher",
+    "reversa-restructure",
+    "reversa-resume",
+    "reversa-reviewer",
+    "reversa-scout",
+    "reversa-screen-translator",
+    "reversa-selo-generativo",
+    "reversa-simplify",
+    "reversa-spec-sdd",
+    "reversa-standardize",
+    "reversa-strategist",
+    "reversa-sync",
+    "reversa-to-do",
+    "reversa-visor",
+    "reversa-writer"
+   ]
+  },
+  "rv_depois": {
+   "skills": 65,
+   "user": 56,
+   "model": 9,
+   "arquivos": 229,
+   "linhas": 21208,
+   "linhas_skill": 9669,
+   "media": 149,
+   "mediana": 136,
+   "min": 37,
+   "max": 328,
+   "openai_yaml": 65,
+   "descasados": 0,
+   "user_com_desc": 56,
+   "cita_comando": 14,
+   "chars": 2661,
+   "tokens_est": 665,
+   "chars_todas": 15077,
+   "tokens_todas_est": 3769,
+   "com_references": 29,
+   "com_templates": 0,
+   "arquivos_codigo": 4,
+   "com_regra_nao_apagar": 21,
+   "citam_escala": 24,
+   "citam_doc_level": 10,
+   "citam_subagente": 3,
+   "chars_por_skill": {
+    "reversa": 291,
+    "reversa-agents-help": 103,
+    "reversa-autonomous": 287,
+    "reversa-debugger": 338,
+    "reversa-docs": 330,
+    "reversa-forward": 313,
+    "reversa-migrate": 392,
+    "reversa-new": 299,
+    "reversa-refactor": 308
+   },
+   "maiores": [
+    [
+     "reversa-new",
+     328
+    ],
+    [
+     "reversa-docs-publisher",
+     323
+    ],
+    [
+     "reversa-screen-translator",
+     279
+    ],
+    [
+     "reversa-spec-sdd",
+     278
+    ],
+    [
+     "reversa-migrate",
+     272
+    ]
+   ],
+   "model_nomes": [
+    "reversa",
+    "reversa-agents-help",
+    "reversa-autonomous",
+    "reversa-debugger",
+    "reversa-docs",
+    "reversa-forward",
+    "reversa-migrate",
+    "reversa-new",
+    "reversa-refactor"
+   ]
+  }
+ },
+ "convencoes_mp": {
+  "promovidas_fora_do_plugin": [],
+  "nao_promovidas_no_plugin": [],
+  "promovidas_sem_link_no_readme": [],
+  "nao_promovidas_no_readme": [],
+  "promovidas_sem_pagina_docs": [],
+  "arquivos_md_com_travessao": [
+   "CHANGELOG.md"
+  ],
+  "recusas": 11,
+  "recusas_fora_do_SCOPE": [
+   ".out-of-scope/doc-landing-flow.md",
+   ".out-of-scope/grilling-question-metadata.md",
+   ".out-of-scope/lazy-load-writing-for-agents.md"
+  ],
+  "buckets": [
+   "deprecated",
+   "engineering",
+   "in-progress",
+   "misc",
+   "productivity"
+  ],
+  "companheiros_md": 33
+ },
+ "nove_de_julho": {
+  "antes": 2661,
+  "hoje": 2911
+ },
+ "mp_em_julho": {
+  "commit": "14b9223 2026-07-29",
+  "wayfinder/SKILL": true,
+  "implement-spec/": false,
+  "retro/SKILL": false,
+  "check-frontmatter": false,
+  "recusas": 3
+ },
+ "reversa_raiz": {
+  "glossario": [],
+  "pasta_recusas": []
+ }
+}
